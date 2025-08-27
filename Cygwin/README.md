@@ -17,6 +17,8 @@ Download and Install apt package manager
 cd /usr/local/bin
 wget -c https://raw.githubusercontent.com/transcode-open/apt-cyg/master/apt-cyg
 chmod +x apt-cyg
+install apt-cyg /bin
+apt-cyg install <package_name>
 ```
 
 ## Set up Openssh Server
