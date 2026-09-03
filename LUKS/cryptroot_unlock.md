@@ -3,7 +3,7 @@
 ## Install packages
 ```
 sudo apt update
-sudo apt install dropbear dropbear-initramfs
+sudo apt install dropbear dropbear-initramfs busybox
 ```
 
 Optional: Install keyutils for multiple encrypted disks
