@@ -1,0 +1,4 @@
+*.iso
+*.iso.part
+*.qcow2
+autoinstall.yaml

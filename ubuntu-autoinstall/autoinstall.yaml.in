@@ -1,0 +1,28 @@
+# Template: build-iso.sh fills in the two @...@ values. Keep secrets out of here.
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: us
+  timezone: Etc/UTC
+  identity:
+    hostname: ubuntu26
+    username: ubuntu
+    password: @PASSWORD_HASH@
+  ssh:
+    install-server: true
+    allow-pw: true
+    authorized-keys:
+      - "@AUTH_KEYS@"
+  storage:
+    layout:
+      name: lvm
+      sizing-policy: all
+      password: @LUKS_PASSPHRASE@   # enables LUKS; asked for at every boot
+  packages:
+    - curl
+    - vim
+    - qemu-guest-agent              # for KVM/Proxmox; use open-vm-tools on VMware
+    - open-vm-tools
+  updates: security
+  shutdown: poweroff
