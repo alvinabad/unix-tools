@@ -110,43 +110,14 @@ where: dm_crypt-1 is another LUKS encrypted device
 
 Create this file and add commands or files you want to be available in initrd.
 
-/usr/share/initramfs-tools/hooks/misc_tools
+/usr/share/initramfs-tools/hooks/misc-tools
 ```
-#!/bin/sh
+cp misc-tools /usr/share/initramfs-tools/hooks/misc-tools
+```
 
-PREREQ=""
-
-prereqs()
-{
-	echo "$PREREQ"
-}
-
-case "$1" in
-    prereqs)
-        prereqs
-        exit 0
-        ;;
-esac
-
-. /usr/share/initramfs-tools/hook-functions
-
-copy_exec /usr/bin/bash /sbin
-copy_exec /usr/bin/awk /sbin
-copy_exec /usr/bin/grep /sbin
-copy_exec /bin/busybox /sbin
-
-copy_exec /usr/bin/lsblk
-copy_exec /usr/bin/blkid
-copy_exec /usr/bin/rsync
-copy_exec /usr/bin/scp
-copy_exec /usr/bin/ssh
-copy_exec /usr/bin/curl
-copy_exec /usr/bin/nmap
-copy_exec /usr/bin/nc
-
-cat <<EOF > "$DESTDIR/etc/profile"
-export PATH=$PATH:/sbin
-EOF
+Create a boot script to start vmtoolsd in early userspace
+```
+cp open-vm-tools /etc/initramfs-tools/scripts/init-premount/open-vm-tools
 ```
 
 In Ubuntu 18 and 20, if you want to add the full busybox binary to initrd,
@@ -158,7 +129,7 @@ sudo apt install busybox
 To avoid conflict with busybox-initramfs, install it in /sbin/busybox.
 Set executable permission.
 ```
-sudo chmod +x /usr/share/initramfs-tools/hooks/misc_tools
+sudo chmod +x /usr/share/initramfs-tools/hooks/misc-tools
 ```
 
 Update initramfs
